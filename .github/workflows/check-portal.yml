@@ -1,0 +1,24 @@
+name: Confere o portal
+
+on:
+  pull_request:
+    paths:
+      - "portal/**"
+      - "catalog/**"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: portal/package-lock.json
+      - run: cd portal && npm ci
+      - name: Build (confere o catalog/mural.yaml)
+        run: cd portal && npm run build

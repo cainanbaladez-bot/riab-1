@@ -117,7 +117,8 @@ metadados, versionamento e acessibilidade — nao altera o conteudo das fontes.
 
 1. Abra uma [issue](https://github.com/riabr-dados/riab/issues/new/choose) sugerindo novo dataset
 2. Submeta um PR com pipeline de extracao ou transformacao
-3. Consulte `catalog/datasets.yaml` como referencia de formato
+3. Usou os dados num estudo? Ele pode entrar no [Mural](https://riabr-dados.github.io/riab/mural/) por PR em `catalog/mural.yaml` (ver [docs/MURAL.md](docs/MURAL.md))
+4. Consulte `catalog/datasets.yaml` como referencia de formato
 
 ## Citacao
 

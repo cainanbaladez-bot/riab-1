@@ -1,5 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
+import { getMural } from "../lib/mural.js";
+const mural = getMural();
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -18,33 +20,35 @@ const base = import.meta.env.BASE_URL;
     <section class="mural-section">
       <div class="mural-grid">
 
-        <article class="mural-card mural-card--featured">
-          <div class="mural-card__stripe"></div>
-          <div class="mural-card__meta">
-            <span class="mural-card__num">001</span>
-            <span class="mural-card__sep">·</span>
-            <span class="mural-card__tag">Política pública · FSA · Fomento · Bilheteria</span>
-          </div>
-          <h2 class="mural-card__title"><a href="https://cainanbaladez-bot.github.io/fomento-fsa/ensaio.html" target="_blank" rel="noopener">Uma política de fomento baseada em evidências</a></h2>
-          <p class="mural-card__desc">
-            Avaliação empírica do fomento ao cinema brasileiro: 985 obras financiadas entre
-            2014 e 2023, medidas por retorno doméstico e por circulação internacional. O que muda
-            no resultado quando o edital troca o critério de seleção, o elo que propõe e o
-            instrumento de financiamento — e o que o dado não permite afirmar.
-          </p>
-          <div class="mural-card__datasets">
-            <a class="mural-tag" href={`${base}datasets/ancine-fsa-projetos/`}>ANCINE · Projetos FSA</a>
-            <a class="mural-tag" href={`${base}datasets/ancine-bilheteria-consolidada/`}>ANCINE · Bilheteria Consolidada</a>
-            <a class="mural-tag" href={`${base}datasets/lumiere-cinemas-europa/`}>Lumière · Europa</a>
-          </div>
-          <div class="mural-card__footer">
-            <div class="mural-card__author-block">
-              <span class="mural-card__author">Cainan Baladez</span>
-              <span class="mural-card__date">Ago 2026</span>
+        {mural.map((p, i) => (
+          <article class={`mural-card${i === 0 ? " mural-card--featured" : ""}`}>
+            <div class="mural-card__stripe"></div>
+            <div class="mural-card__meta">
+              <span class="mural-card__num">{p.id}</span>
+              {p.tags.length > 0 && <span class="mural-card__sep">·</span>}
+              <span class="mural-card__tag">{p.tags.join(" · ")}</span>
             </div>
-            <a class="mural-card__cta" href="https://cainanbaladez-bot.github.io/fomento-fsa/ensaio.html" target="_blank" rel="noopener">Ver análise ↗</a>
-          </div>
-        </article>
+            {p.serie && (
+              <a class="mural-card__serie" href={p.serie.url} target="_blank" rel="noopener">{p.serie.nome}</a>
+            )}
+            <h2 class="mural-card__title"><a href={p.url} target="_blank" rel="noopener">{p.titulo}</a></h2>
+            <p class="mural-card__desc">{p.descricao}</p>
+            <div class="mural-card__datasets">
+              {p.datasets.map((d) => (
+                <a class="mural-tag" href={`${base}datasets/${d.slug}/`}>{d.rotulo}</a>
+              ))}
+            </div>
+            <div class="mural-card__footer">
+              <div class="mural-card__author-block">
+                <span class="mural-card__author">{p.autoria}</span>
+                <span class="mural-card__date">
+                  {p.data}{p.repositorio && <> · <a href={p.repositorio} target="_blank" rel="noopener">dados e código</a></>}
+                </span>
+              </div>
+              <a class="mural-card__cta" href={p.url} target="_blank" rel="noopener">Ver análise ↗</a>
+            </div>
+          </article>
+        ))}
 
       </div>
     </section>
@@ -53,13 +57,18 @@ const base = import.meta.env.BASE_URL;
       <div class="mural-cta-inner">
         <h2>Quer publicar sua análise?</h2>
         <p>
-          Se você usou os dados do RIDAB em uma análise, visualização ou estudo, entre em contato.
-          O Mural é um espaço aberto para quem usa evidências para qualificar o debate sobre o
-          audiovisual brasileiro.
+          Se você usou os dados do RIDAB em uma análise, visualização ou estudo, ele pode entrar no
+          Mural. Publique o trabalho num endereço seu (o GitHub Pages serve) e abra um pull request
+          acrescentando um item em <code>catalog/mural.yaml</code>. O passo a passo está no guia.
         </p>
-        <a class="btn-outline" href="https://github.com/riabr-dados/riab/issues" target="_blank" rel="noopener">
-          Abrir uma issue no GitHub →
-        </a>
+        <div class="mural-cta-links">
+          <a class="btn-outline" href="https://github.com/riabr-dados/riab/blob/main/docs/MURAL.md" target="_blank" rel="noopener">
+            Como entrar no Mural →
+          </a>
+          <a class="btn-outline" href="https://github.com/riabr-dados/riab/edit/main/catalog/mural.yaml" target="_blank" rel="noopener">
+            Abrir um pull request →
+          </a>
+        </div>
       </div>
     </section>
 
@@ -224,6 +233,17 @@ const base = import.meta.env.BASE_URL;
   color: var(--text);
   letter-spacing: -.02em;
 }
+.mural-cta-links { display: flex; gap: 12px; flex-wrap: wrap; }
+.mural-cta-inner code { font-family: var(--font-m); font-size: 12px; }
+.mural-card__serie {
+  font-family: var(--font-m);
+  font-size: 10px;
+  letter-spacing: .06em;
+  color: var(--muted);
+  margin-bottom: -10px;
+}
+.mural-card__serie:hover { color: var(--br); }
+.mural-card__date a { color: inherit; text-decoration: underline; }
 .mural-cta-inner p {
   font-size: 14px;
   color: var(--muted);

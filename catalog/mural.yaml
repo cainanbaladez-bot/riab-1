@@ -1,0 +1,35 @@
+# Mural do RIDAB: trabalhos feitos com os dados do RIDAB.
+#
+# Para entrar no Mural, abra um pull request acrescentando um item a esta lista.
+# Cada item vira um cartão em https://riabr-dados.github.io/riab/mural/
+# O passo a passo está em docs/MURAL.md.
+#
+# Campos:
+#   id          número de três dígitos, o próximo livre (define a ordem)
+#   titulo      título do trabalho
+#   url         endereço público onde o trabalho está (GitHub Pages, site, PDF)
+#   autoria     nome de quem assina
+#   data        mês e ano, como "Dez 2026"
+#   tags        assuntos, curtos
+#   descricao   duas ou três frases sobre o que o trabalho pergunta e mostra
+#   datasets    slugs do catálogo (catalog/datasets.yaml) que o trabalho usa.
+#               Para trocar o rótulo do selo: { slug: ..., rotulo: ... }
+#   repositorio (opcional) endereço do código e dos dados do trabalho
+#   serie       (opcional) { nome, url } quando o trabalho faz parte de uma série
+
+publicacoes:
+  - id: "001"
+    titulo: "Uma política de fomento baseada em evidências"
+    url: https://cainanbaladez-bot.github.io/fomento-fsa/ensaio.html
+    autoria: Cainan Baladez
+    data: Ago 2026
+    tags: [Política pública, FSA, Fomento, Bilheteria]
+    descricao: >
+      Avaliação empírica do fomento ao cinema brasileiro: 985 obras financiadas entre
+      2014 e 2023, medidas por retorno doméstico e por circulação internacional. O que muda
+      no resultado quando o edital troca o critério de seleção, o elo que propõe e o
+      instrumento de financiamento, e o que o dado não permite afirmar.
+    datasets:
+      - { slug: ancine-fsa-projetos, rotulo: "ANCINE · Projetos FSA" }
+      - { slug: ancine-bilheteria-consolidada, rotulo: "ANCINE · Bilheteria Consolidada" }
+      - { slug: lumiere-cinemas-europa, rotulo: "Lumière · Europa" }
