@@ -1,0 +1,22 @@
+table: rais_economia_raca_uf_ano
+description: 'Referencia: vinculos ativos em 31/12 de toda a economia formal, por UF, raca/cor e sexo.'
+source_raw: br-rais-audiovisual-raca
+columns:
+- name: ano
+  type: int64
+  description: Ano-base
+- name: uf
+  type: string
+  description: UF
+- name: raca_cor
+  type: string
+  description: Categoria RAIS
+- name: sexo
+  type: string
+  description: Sexo
+- name: vinculos_ativos_31_12
+  type: int64
+  description: Vinculos ativos em 31/12
+- name: fonte
+  type: string
+  description: Origem

@@ -1,0 +1,23 @@
+table: diversidade_audiovisual_fsa_raca_funcao
+description: 'Tabela 27 do estudo ANCINE Genero e Raca 2011-2021: percentual por raca na direcao principal
+  e no roteiro principal dos projetos inscritos, selecionados e contratados nas chamadas do FSA 2018-2022.'
+source_raw: ancine-diversidade-audiovisual
+columns:
+- name: periodo
+  type: string
+  description: 2018-2022
+- name: funcao
+  type: string
+  description: direcao_principal ou roteiro_principal
+- name: raca_cor
+  type: string
+  description: Categoria publicada
+- name: etapa
+  type: string
+  description: inscritos, selecionados ou contratados
+- name: percentual
+  type: float64
+  description: Percentual publicado
+- name: fonte
+  type: string
+  description: Tabela de origem

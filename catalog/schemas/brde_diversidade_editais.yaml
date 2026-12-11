@@ -1,0 +1,13 @@
+table: brde_diversidade_editais
+description: Um registro por edital com o total de inscricoes.
+source_raw: brde-fsa-diversidade-editais
+columns:
+- name: edital
+  type: string
+  description: Nome do edital
+- name: inscricoes_total
+  type: int64
+  description: Total de projetos inscritos
+- name: fonte
+  type: string
+  description: Origem do dado

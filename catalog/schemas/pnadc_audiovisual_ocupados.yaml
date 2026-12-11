@@ -1,0 +1,62 @@
+table: pnadc_audiovisual_ocupados
+description: 'Microdado da PNAD Continua: pessoas ocupadas com atividade principal em cinema/video/TV/som,
+  radio ou televisao, uma linha por pessoa-trimestre, com peso amostral.'
+source_raw: ibge-pnadc-audiovisual-raca
+columns:
+- name: ano
+  type: int64
+  description: Ano
+- name: trimestre
+  type: int64
+  description: Trimestre
+- name: uf
+  type: string
+  description: UF
+- name: upa
+  type: string
+  description: Unidade primaria de amostragem
+- name: estrato
+  type: string
+  description: Estrato
+- name: peso
+  type: float64
+  description: V1028, peso com calibracao
+- name: sexo
+  type: string
+  description: Sexo
+- name: idade
+  type: float64
+  description: Idade
+- name: raca_cor
+  type: string
+  description: branca, preta, parda, amarela, indigena
+- name: atividade
+  type: string
+  description: cinema_video_tv_som_musica (59000), radio (60001), televisao (60002)
+- name: ocupacao_cod
+  type: string
+  description: COD da ocupacao (V4010)
+- name: posicao_ocupacao
+  type: string
+  description: VD4009 rotulado
+- name: negocio_com_cnpj
+  type: boolean
+  description: V4019, para empregador e conta propria
+- name: contribui_previdencia
+  type: boolean
+  description: VD4012
+- name: rendimento_habitual
+  type: float64
+  description: VD4016, R$ nominais do trimestre
+- name: com_carteira
+  type: boolean
+  description: Empregado ou domestico com carteira assinada
+- name: formal_ibge
+  type: boolean
+  description: Formal pela definicao do IBGE
+- name: arquivo_origem
+  type: string
+  description: Zip do IBGE
+- name: fonte
+  type: string
+  description: Origem

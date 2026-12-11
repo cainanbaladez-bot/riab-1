@@ -4,47 +4,47 @@ source_raw: cnc-exportacao-programas-audiovisuais
 source_file: exportacao-programas-audiovisuais.xls
 columns:
 - name: arquivo
-  type: large_string
+  type: string
   nullable: true
   description: Arquivo oficial publicado pelo CNC.
 - name: sheet
-  type: large_string
+  type: string
   nullable: true
   description: Aba original do arquivo CNC.
 - name: titulo_tabela
-  type: large_string
+  type: string
   nullable: true
   description: Título original da tabela.
 - name: codigo_ou_categoria
-  type: large_string
+  type: string
   nullable: true
   description: 'Campo original normalizado: codigo_ou_categoria.'
 - name: '2002'
-  type: large_string
+  type: string
   nullable: true
   description: 'Campo original normalizado: 2002.'
 - name: '2003'
-  type: large_string
+  type: string
   nullable: true
   description: 'Campo original normalizado: 2003.'
 - name: '2004'
-  type: large_string
+  type: string
   nullable: true
   description: 'Campo original normalizado: 2004.'
 - name: '2005'
-  type: large_string
+  type: string
   nullable: true
   description: 'Campo original normalizado: 2005.'
 - name: '2006'
-  type: large_string
+  type: string
   nullable: true
   description: 'Campo original normalizado: 2006.'
 - name: '2007'
-  type: large_string
+  type: string
   nullable: true
   description: 'Campo original normalizado: 2007.'
 - name: '2008'
-  type: large_string
+  type: string
   nullable: true
   description: 'Campo original normalizado: 2008.'
 - name: '2009'
@@ -64,15 +64,15 @@ columns:
   nullable: true
   description: 'Campo original normalizado: 2012.'
 - name: '2013'
-  type: large_string
+  type: string
   nullable: true
   description: 'Campo original normalizado: 2013.'
 - name: '2014'
-  type: large_string
+  type: string
   nullable: true
   description: 'Campo original normalizado: 2014.'
 - name: '2015'
-  type: large_string
+  type: string
   nullable: true
   description: 'Campo original normalizado: 2015.'
 - name: '2016'
@@ -112,11 +112,11 @@ columns:
   nullable: true
   description: 'Campo original normalizado: 2024.'
 - name: snapshot_data
-  type: large_string
+  type: string
   nullable: true
   description: Data do snapshot local.
 - name: hash_arquivo
-  type: large_string
+  type: string
   nullable: true
   description: SHA-256 do arquivo oficial.
 notes:

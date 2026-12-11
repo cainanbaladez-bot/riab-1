@@ -1,0 +1,31 @@
+table: brde_diversidade_editais_pessoas
+description: Pessoas indicadas nos projetos inscritos em cada edital, por funcao, dimensao (raca ou genero),
+  categoria e status de contratacao. Formato longo.
+source_raw: brde-fsa-diversidade-editais
+columns:
+- name: edital
+  type: string
+  description: Nome do edital como consta na planilha do BRDE
+- name: funcao
+  type: string
+  description: diretor, roteirista ou produtor
+- name: dimensao
+  type: string
+  description: raca ou genero
+- name: categoria
+  type: string
+  description: Categoria normalizada (branca, parda, preta, amarela, indigena / homem_cisgenero, mulher_cisgenero,
+    ...)
+- name: categoria_original
+  type: string
+  description: Rotulo original da planilha
+- name: status
+  type: string
+  description: contratado (contratados ou em contratacao) ou nao_contratado (arquivados, desistentes,
+    cancelados e em selecao)
+- name: pessoas
+  type: int64
+  description: Quantidade de pessoas
+- name: fonte
+  type: string
+  description: Origem do dado

@@ -4,15 +4,15 @@ source_raw: cnc-films-million-entrees
 source_file: films-plus-million-entrees.xlsx
 columns:
 - name: arquivo
-  type: large_string
+  type: string
   nullable: true
   description: Arquivo oficial publicado pelo CNC.
 - name: sheet
-  type: large_string
+  type: string
   nullable: true
   description: Aba original do arquivo CNC.
 - name: titulo_tabela
-  type: large_string
+  type: string
   nullable: true
   description: Título original da tabela.
 - name: ano
@@ -20,35 +20,35 @@ columns:
   nullable: true
   description: Ano representado pela aba anual original.
 - name: rang
-  type: large_string
+  type: double
   nullable: true
   description: 'Campo original normalizado: rang.'
 - name: titre
-  type: large_string
+  type: string
   nullable: true
   description: 'Campo original normalizado: titre.'
 - name: nationalite
-  type: large_string
+  type: string
   nullable: true
   description: 'Campo original normalizado: nationalite.'
 - name: sortie
-  type: large_string
+  type: timestamp[ns]
   nullable: true
   description: 'Campo original normalizado: sortie.'
 - name: entrees_millions
-  type: large_string
+  type: int64
   nullable: true
   description: 'Campo original normalizado: entrees_millions.'
 - name: codigo_ou_categoria
-  type: large_string
+  type: double
   nullable: true
   description: 'Campo original normalizado: codigo_ou_categoria.'
 - name: snapshot_data
-  type: large_string
+  type: string
   nullable: true
   description: Data do snapshot local.
 - name: hash_arquivo
-  type: large_string
+  type: string
   nullable: true
   description: SHA-256 do arquivo oficial.
 notes:

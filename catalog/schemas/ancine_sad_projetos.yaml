@@ -1,0 +1,24 @@
+table: ancine_sad_projetos
+description: Um registro por projeto (numero SALIC) da Consulta de Projetos Audiovisuais da ANCINE (SAD), com sinopse.
+source_raw: ancine-sad-projetos
+columns:
+- {name: salic, type: string, description: Numero SALIC (AA + sequencia de 4 digitos)}
+- {name: titulo, type: string, description: Nome do projeto como consta no SAD}
+- {name: processo, type: string, description: Numero do processo SEI}
+- {name: uf, type: string, description: UF do proponente}
+- {name: segmento, type: string, description: Segmento de mercado declarado}
+- {name: genero, type: string, description: Genero da obra (ficcao, documentario, animacao...)}
+- {name: formato, type: string, description: Formato da obra}
+- {name: sinopse, type: string, description: Sinopse publicada pela ANCINE, verbatim}
+- {name: situacao, type: string, description: Situacao do projeto na data da coleta}
+- {name: data_situacao, type: date, description: Data da situacao}
+- {name: data_aprovacao_inicial, type: date, description: Data da aprovacao inicial}
+- {name: data_primeira_liberacao, type: date, description: Data da primeira liberacao de recursos}
+- {name: data_ultima_prorrogacao, type: date, description: Data da ultima prorrogacao}
+- {name: periodo_captacao, type: string, description: Periodo de captacao autorizado}
+- {name: mecanismos, type: string, description: Mecanismos de financiamento separados por " | " (nome da chamada do FSA quando informado)}
+- {name: url, type: string, description: Pagina de detalhe consultada}
+- {name: coletado_em, type: string, description: Data da coleta}
+- {name: ano_salic, type: int64, description: Ano do numero SALIC (2000 + dois primeiros digitos)}
+- {name: sinopse_generica, type: bool, description: "Verdadeiro quando a sinopse e texto padrao ('Projeto de ... / Chamada: ...') ou tem menos de 40 caracteres"}
+- {name: fonte, type: string, description: Origem do dado}

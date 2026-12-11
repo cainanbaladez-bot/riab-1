@@ -1,0 +1,23 @@
+table: diversidade_longas_2016_incentivo
+description: 'Informe ANCINE 2016, Graficos 21-22: % por raca na direcao e no roteiro dos longas lancados
+  em 2016, obras com e sem incentivo federal.'
+source_raw: ancine-diversidade-audiovisual
+columns:
+- name: ano
+  type: int64
+  description: '2016'
+- name: funcao
+  type: string
+  description: direcao ou roteiro
+- name: incentivo
+  type: string
+  description: obras_incentivadas ou obras_nao_incentivadas
+- name: raca
+  type: string
+  description: Categoria
+- name: percentual
+  type: float64
+  description: Percentual publicado
+- name: fonte
+  type: string
+  description: Grafico de origem

@@ -1,0 +1,29 @@
+table: diversidade_longas_lancados_2016
+description: 'Informe ANCINE 2016, Tabelas 6-8: numero de longas brasileiros lancados em salas em 2016
+  por raca e genero de quem dirigiu, roteirizou e fez a producao executiva.'
+source_raw: ancine-diversidade-audiovisual
+columns:
+- name: ano
+  type: int64
+  description: '2016'
+- name: funcao
+  type: string
+  description: direcao, roteiro ou producao_executiva
+- name: raca
+  type: string
+  description: pessoas_brancas, pessoas_negras, equipe_raca_mista, sem_informacao
+- name: filmes_homens
+  type: int64
+  description: Filmes com a funcao exercida so por homens
+- name: filmes_mulheres
+  type: int64
+  description: So por mulheres
+- name: filmes_genero_misto
+  type: int64
+  description: Equipe de genero misto
+- name: filmes_total
+  type: int64
+  description: Total da linha
+- name: fonte
+  type: string
+  description: Tabela de origem

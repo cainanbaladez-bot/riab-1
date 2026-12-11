@@ -1,0 +1,59 @@
+table: pnadc_referencia_raca_uf
+description: 'Referencia: populacao e ocupados expandidos da economia inteira por
+  trimestre, UF e cor/raca, incluindo ocupados por posicao na ocupacao (colunas ocupados_*).'
+source_raw: ibge-pnadc-audiovisual-raca
+columns:
+- name: ano
+  type: int64
+  description: Ano
+- name: trimestre
+  type: int64
+  description: Trimestre
+- name: uf
+  type: string
+  description: UF
+- name: raca_cor
+  type: string
+  description: Cor/raca
+- name: populacao
+  type: float64
+  description: Populacao residente expandida
+- name: populacao_14_mais
+  type: float64
+  description: Populacao de 14 anos ou mais
+- name: ocupados
+  type: float64
+  description: Pessoas ocupadas
+- name: ocupados_conta_propria
+  type: float64
+  description: Pessoas ocupadas na posicao conta propria
+- name: ocupados_domestico_com_carteira
+  type: float64
+  description: Pessoas ocupadas na posicao domestico com carteira
+- name: ocupados_domestico_sem_carteira
+  type: float64
+  description: Pessoas ocupadas na posicao domestico sem carteira
+- name: ocupados_empregado_privado_com_carteira
+  type: float64
+  description: Pessoas ocupadas na posicao empregado privado com carteira
+- name: ocupados_empregado_privado_sem_carteira
+  type: float64
+  description: Pessoas ocupadas na posicao empregado privado sem carteira
+- name: ocupados_empregado_publico_com_carteira
+  type: float64
+  description: Pessoas ocupadas na posicao empregado publico com carteira
+- name: ocupados_empregado_publico_sem_carteira
+  type: float64
+  description: Pessoas ocupadas na posicao empregado publico sem carteira
+- name: ocupados_empregador
+  type: float64
+  description: Pessoas ocupadas na posicao empregador
+- name: ocupados_militar_ou_estatutario
+  type: float64
+  description: Pessoas ocupadas na posicao militar ou estatutario
+- name: ocupados_trabalhador_familiar_auxiliar
+  type: float64
+  description: Pessoas ocupadas na posicao trabalhador familiar auxiliar
+- name: fonte
+  type: string
+  description: Origem
