@@ -33,11 +33,12 @@ Tabela de saúde das fontes públicas espelhadas neste repositório. Atualizada 
 | Cinemas Europa (filmes brasileiros) | https://lumiere.obs.coe.int | Council of Europe / EAO | 2026-05-19 | ativo | Espectadores, países, anos |
 | VOD Europa (filmes brasileiros) | https://lumiere.obs.coe.int/vod | Council of Europe / EAO | 2026-05-19 | ativo | Disponibilidade por plataforma e país |
 
-## MTE
+## MTE e BRDE
 
 | Dataset | URL viva | Órgão | Última verificação | Status | Notas |
 |---|---|---|---|---|---|
 | RAIS vínculos públicos — audiovisual por raça/cor (2010+) | ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/ | MTE/PDET | 2026-11-18 | ativo | Microdados sem CNPJ/CPF. Dataset `br-rais-audiovisual-raca`, extrator `pipelines/extract/rais_audiovisual_raca.py` (filtra CNAE 59.1x/59.20/60/61.4x + total da economia por UF×raça×sexo). |
+| Raça e gênero por edital do FSA (inscritos × contratados) | https://ancine.brde.com.br/ | BRDE (via LAI) | 2026-11-18 | snapshot | Planilha recebida por LAI, posição 24/03/2026. Dataset `brde-fsa-diversidade-editais`. |
 
 ## IBGE
 

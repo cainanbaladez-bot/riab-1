@@ -63,6 +63,16 @@ sources:
     data_portal: https://pdet.mte.gov.br/microdados-rais-e-caged
     license: dados-abertos-gov-br
 
+  - id: brde
+    name: "BRDE - Banco Regional de Desenvolvimento do Extremo Sul (agente financeiro do FSA)"
+    country: BR
+    url: https://www.brde.com.br/
+    data_portal: https://ancine.brde.com.br/
+    license: dados-obtidos-via-lai
+    notes: >
+      Dados obtidos por pedido de Lei de Acesso a Informacao, nao publicados
+      em portal aberto. O RIDAB guarda o arquivo recebido como snapshot.
+
   - id: mdic
     name: "MDIC - Ministerio do Desenvolvimento, Industria, Comercio e Servicos"
     country: BR

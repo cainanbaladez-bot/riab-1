@@ -1132,6 +1132,40 @@ datasets:
       - diversidade
     procedencia: oca
     subfonte: oca
+  - slug: brde-fsa-diversidade-editais
+    title: "FSA - Raca e Genero dos Inscritos e Contratados por Edital (BRDE)"
+    description: >
+      Contagem de pessoas por raca/cor e por genero indicadas nas funcoes de
+      direcao, roteiro e producao dos projetos inscritos em 99 editais do FSA,
+      da SAV/MinC e de parceiros operados pelo BRDE, separando contratados (ou
+      em contratacao) de nao contratados (arquivados, desistentes, cancelados
+      e em selecao). Permite medir o funil de selecao por grupo racial.
+    source_id: brde
+    status: ativo
+    coverage: "2015-2025 (editais); posicao em 24/03/2026"
+    tags: [diversidade, raca, genero, fsa, editais, brde, lai, brasil]
+    raw:
+      path: brde-fsa-diversidade-editais/
+      format: xlsx
+      files: 1
+      size_bytes: 42319
+    cleaned:
+      tables:
+        - brde_diversidade_editais_pessoas
+        - brde_diversidade_editais
+      notes: >
+        Planilha enviada pelo BRDE em resposta a pedido de Lei de Acesso a
+        Informacao (posicao 24/03/2026). A transformacao so arruma o
+        cabecalho de 4 niveis em formato longo, sem classificar editais. A
+        soma das inscricoes confere com a linha Subtotais da planilha (11.817).
+        Nao contratados inclui projetos ainda em selecao em editais de 2024-25.
+    related:
+      - ancine-diversidade-audiovisual
+      - ancine-fsa-projetos
+    categoria:
+      - diversidade
+      - fomento
+    procedencia: brde
   - slug: ancine-sad-projetos
     title: "ANCINE - Projetos Audiovisuais com Sinopse (Consulta SAD por SALIC)"
     description: >
@@ -1167,6 +1201,7 @@ datasets:
     related:
       - ancine-fsa-investimento-contratados
       - ancine-captacao-por-projeto-investidor
+      - brde-fsa-diversidade-editais
     categoria:
       - fomento
     procedencia: ancine

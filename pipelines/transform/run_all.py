@@ -25,6 +25,7 @@ SCRIPTS = [
     "pipelines/transform/clean_rais_emprego_audiovisual.py",
     "pipelines/transform/clean_comercio_exterior_servicos_audiovisuais.py",
     "pipelines/transform/clean_diversidade_audiovisual.py",
+    "pipelines/transform/clean_brde_diversidade_editais.py",
     "pipelines/transform/clean_ancine_sad_projetos.py",
     "pipelines/transform/clean_rais_audiovisual_raca.py",
     "pipelines/transform/clean_pnadc_audiovisual_raca.py",
