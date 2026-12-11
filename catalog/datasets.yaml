@@ -1097,6 +1097,9 @@ datasets:
       tables:
         - diversidade_audiovisual_emprego_sexo_ano
         - diversidade_audiovisual_emprego_raca_ano
+        - diversidade_audiovisual_fsa_raca_funcao
+        - diversidade_longas_lancados_2016
+        - diversidade_longas_2016_incentivo
         - diversidade_audiovisual_fontes
       notes: >
         O dataset publicado aqui e parcial: inclui somente as tabelas anuais
@@ -1129,6 +1132,116 @@ datasets:
       - diversidade
     procedencia: oca
     subfonte: oca
+  - slug: ancine-sad-projetos
+    title: "ANCINE - Projetos Audiovisuais com Sinopse (Consulta SAD por SALIC)"
+    description: >
+      Ficha publica de cada projeto da Consulta de Projetos Audiovisuais da
+      ANCINE (SAD): titulo, processo, UF, segmento, genero, formato, sinopse,
+      situacao, datas e mecanismos de financiamento com valores aprovado,
+      captado e saldo. Unica fonte publica com a sinopse oficial dos projetos.
+      O mecanismo costuma trazer o nome da chamada do FSA.
+    source_id: ancine
+    status: ativo
+    coverage: "SALIC 2018-2026; blocos varridos em 19/11/2026 (ver notas)"
+    tags: [ancine, sad, salic, sinopse, projetos, fsa, fomento, brasil]
+    raw:
+      path: ancine-sad-projetos/
+      format: jsonl
+      files: 9
+      size_bytes: 21497020
+      url_origem: https://sad.ancine.gov.br/projetosaudiovisuais/ConsultaProjetosAudiovisuais.do?method=detalharProjeto&numSalic=
+    cleaned:
+      tables:
+        - ancine_sad_projetos
+        - ancine_sad_projetos_mecanismos
+      notes: >
+        A busca por nome do SAD tem captcha; a pagina de detalhe por numero SALIC
+        nao. O extrator (pipelines/extract/ancine_sad_projetos.py) varre numeros
+        e guarda os que existem (inexistente = HTTP 500). Varridos: 2018-2020 blocos
+        7000-7999 e 9000-9199 (editais/FSA); 2021-2026 blocos 0001-2499,
+        7000-7999 e 9000-9199. Nao varridos: 2018-2020 blocos 0001-2499 (incentivo)
+        e anos anteriores a 2018. 10.204 projetos. Valores em R$ nominais.
+        sinopse_generica marca os textos padrao que nao descrevem a obra.
+        Nao ha SALIC em fsa_investimento_contratados: o cruzamento e por titulo
+        normalizado ou pelo nome da chamada no mecanismo.
+    related:
+      - ancine-fsa-investimento-contratados
+      - ancine-captacao-por-projeto-investidor
+    categoria:
+      - fomento
+    procedencia: ancine
+  - slug: br-rais-audiovisual-raca
+    title: "RAIS - Emprego Formal no Audiovisual por Raca/Cor (microdados)"
+    description: >
+      Vinculos formais ativos em 31/12 nas subclasses CNAE do audiovisual
+      (producao, pos-producao, distribuicao, exibicao, som, radio, TV aberta,
+      programadoras e operadoras de TV por assinatura), por raca/cor, sexo,
+      UF, grupo ocupacional (CBO), tipo de vinculo, porte e natureza juridica
+      do estabelecimento, com massa de remuneracao de dezembro. Inclui a
+      mesma contagem para toda a economia por UF x raca x sexo como
+      referencia. Reprocessado direto dos microdados RAIS/PDET.
+    source_id: mte
+    status: ativo
+    coverage: "2010-2024"
+    tags: [emprego, rais, raca, genero, cnae, cbo, remuneracao, microdados, brasil]
+    raw:
+      path: br-rais-audiovisual-raca/
+      format: parquet
+      script: pipelines/extract/rais_audiovisual_raca.py
+    cleaned:
+      tables:
+        - rais_audiovisual_raca
+        - rais_economia_raca_uf_ano
+      notes: >
+        Extracao propria dos vinculos publicos (sem identificacao de CNPJ ou
+        CPF, que a RAIS publica nao traz). O snapshot guarda os vinculos do
+        audiovisual ja filtrados e o total da economia; o bruto completo fica
+        no FTP do MTE. Nao inclui videolocadoras (77.22) e varejo de midia
+        (47.62), que o recorte ANCINE de 16 subclasses inclui. Remuneracao de
+        dezembro em valores nominais.
+    related:
+      - br-rais-emprego-audiovisual
+      - ancine-diversidade-audiovisual
+      - ibge-pnadc-audiovisual-raca
+    categoria:
+      - emprego_economia
+      - diversidade
+    procedencia: mte
+  - slug: ibge-pnadc-audiovisual-raca
+    title: "PNAD Continua - Ocupados no Audiovisual por Cor/Raca e Formalidade"
+    description: >
+      Microdados da PNAD Continua trimestral (IBGE) das pessoas ocupadas com
+      atividade principal em cinema, video, TV, som e musica (CNAE Domiciliar
+      59000), radio (60001) e televisao (60002), com cor/raca, sexo, idade,
+      posicao na ocupacao, carteira assinada, CNPJ do negocio, contribuicao
+      previdenciaria e rendimento habitual. Inclui agregados da populacao e
+      dos ocupados de toda a economia por UF e cor/raca como referencia.
+      Complementa a RAIS porque ve tambem o trabalho sem carteira e por conta
+      propria.
+    source_id: ibge
+    status: ativo
+    coverage: "2012-2025 (trimestral)"
+    tags: [emprego, informalidade, pnad, raca, ibge, microdados, brasil]
+    raw:
+      path: ibge-pnadc-audiovisual-raca/
+      format: parquet
+      script: pipelines/extract/pnadc_audiovisual_raca.py
+    cleaned:
+      tables:
+        - pnadc_audiovisual_ocupados
+        - pnadc_referencia_raca_uf
+      notes: >
+        Amostra pequena (cerca de 300 a 450 pessoas por trimestre no
+        recorte). Estimativas anuais = media dos trimestres; usar com
+        intervalo de confianca e preferir agregados de varios anos para
+        cortes finos. A CNAE Domiciliar 59000 junta cinema/video/TV com
+        gravacao de som e musica, sem separacao possivel.
+    related:
+      - br-rais-audiovisual-raca
+    categoria:
+      - emprego_economia
+      - diversidade
+    procedencia: ibge
   - slug: ibge-deflator-ipca
     title: "Deflator IPCA"
     description: >

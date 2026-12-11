@@ -169,6 +169,80 @@ def validate_sexo_totals(df: pd.DataFrame) -> None:
         )
 
 
+# Tabela 27 do estudo ANCINE Genero e Raca 2011-2021 (p. 120): participacao por raca
+# nas funcoes de direcao principal e roteiro principal dos projetos inscritos,
+# selecionados e contratados nas chamadas publicas do FSA, 2018 a 2022
+# (12 chamadas, 3.799 projetos inscritos; dados de 2022 ate julho). Percentuais
+# publicados, transcritos verbatim.
+FSA_RACA_FUNCAO = {
+    "direcao_principal": {
+        "branca": (83.0, 85.7, 87.0), "parda": (9.2, 7.9, 6.4), "preta": (4.6, 3.8, 5.0),
+        "amarela": (1.0, 1.0, 0.7), "indigena": (0.3, 0.1, 0.0),
+        "sem_informacao": (1.9, 1.5, 0.9)},
+    "roteiro_principal": {
+        "branca": (83.7, 86.3, 89.3), "parda": (8.9, 7.9, 6.4), "preta": (3.8, 2.2, 2.3),
+        "amarela": (0.9, 0.9, 0.6), "indigena": (0.5, 0.4, 0.1),
+        "sem_informacao": (2.1, 2.3, 1.2)},
+}
+
+
+def build_fsa_raca_funcao() -> pd.DataFrame:
+    rows = []
+    for funcao, cats in FSA_RACA_FUNCAO.items():
+        for raca, vals in cats.items():
+            for etapa, v in zip(("inscritos", "selecionados", "contratados"), vals):
+                rows.append({"periodo": "2018-2022", "funcao": funcao, "raca_cor": raca,
+                             "etapa": etapa, "percentual": v,
+                             "fonte": "ANCINE/OCA, Genero e Raca no Setor Audiovisual 2011-2021, Tabela 27"})
+    return pd.DataFrame(rows)
+
+
+# Informe ANCINE/SAM "Diversidade de Genero e Raca nos Longas-metragens Brasileiros
+# Lancados em Salas de Exibicao 2016" (snapshot informe_diversidade_2016.pdf).
+# Tabelas 6, 7 e 8 (numero de filmes por raca e genero da funcao, 142 longas; 141 na
+# producao executiva) e Graficos 21-22 (direcao e roteiro, obras incentivadas com
+# recursos federais x nao incentivadas, percentuais). Raca atribuida pela ANCINE por
+# heteroidentificacao conservadora (na duvida, a opcao mais escura).
+LONGAS_2016 = [
+    # funcao, raca, homens, mulheres, genero_misto, total
+    ("direcao", "pessoas_brancas", 107, 28, 3, 138),
+    ("direcao", "pessoas_negras", 3, 0, 0, 3),
+    ("direcao", "sem_informacao", 1, 0, 0, 1),
+    ("roteiro", "pessoas_brancas", 85, 23, 24, 132),
+    ("roteiro", "pessoas_negras", 3, 0, 0, 3),
+    ("roteiro", "equipe_raca_mista", 5, 0, 0, 5),
+    ("roteiro", "sem_informacao", 2, 0, 0, 2),
+    ("producao_executiva", "pessoas_brancas", 37, 52, 37, 126),
+    ("producao_executiva", "pessoas_negras", 3, 0, 0, 3),
+    ("producao_executiva", "equipe_raca_mista", 0, 2, 4, 6),
+    ("producao_executiva", "sem_informacao", 4, 2, 0, 6),
+]
+INCENTIVADAS_2016 = [
+    # funcao, incentivo, brancas %, negras %, sem informacao %
+    ("direcao", "obras_incentivadas", 100.0, 0.0, 0.0),
+    ("direcao", "obras_nao_incentivadas", 93.8, 4.69, 1.6),
+    ("roteiro", "obras_incentivadas", 98.1, 1.9, 0.0),
+    ("roteiro", "obras_nao_incentivadas", 93.2, 4.1, 2.7),
+]
+
+
+def build_longas_2016() -> pd.DataFrame:
+    rows = [{"ano": 2016, "funcao": f, "raca": r, "filmes_homens": h, "filmes_mulheres": m,
+             "filmes_genero_misto": g, "filmes_total": t,
+             "fonte": "ANCINE/SAM, Informe Diversidade 2016, Tabelas 6-8"}
+            for f, r, h, m, g, t in LONGAS_2016]
+    return pd.DataFrame(rows)
+
+
+def build_incentivadas_2016() -> pd.DataFrame:
+    rows = []
+    for f, inc, b, n, si in INCENTIVADAS_2016:
+        for raca, v in (("pessoas_brancas", b), ("pessoas_negras", n), ("sem_informacao", si)):
+            rows.append({"ano": 2016, "funcao": f, "incentivo": inc, "raca": raca, "percentual": v,
+                         "fonte": "ANCINE/SAM, Informe Diversidade 2016, Graficos 21-22"})
+    return pd.DataFrame(rows)
+
+
 def write_table(df: pd.DataFrame, table_name: str) -> None:
     CLEANED.mkdir(parents=True, exist_ok=True)
     SNAPSHOT.mkdir(parents=True, exist_ok=True)
@@ -202,6 +276,9 @@ def main() -> int:
     raca = build_raca_table()
     write_table(sexo, "diversidade_audiovisual_emprego_sexo_ano")
     write_table(raca, "diversidade_audiovisual_emprego_raca_ano")
+    write_table(build_fsa_raca_funcao(), "diversidade_audiovisual_fsa_raca_funcao")
+    write_table(build_longas_2016(), "diversidade_longas_lancados_2016")
+    write_table(build_incentivadas_2016(), "diversidade_longas_2016_incentivo")
     update_source_table()
     return 0
 

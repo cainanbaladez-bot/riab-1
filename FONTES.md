@@ -33,12 +33,19 @@ Tabela de saúde das fontes públicas espelhadas neste repositório. Atualizada 
 | Cinemas Europa (filmes brasileiros) | https://lumiere.obs.coe.int | Council of Europe / EAO | 2026-05-19 | ativo | Espectadores, países, anos |
 | VOD Europa (filmes brasileiros) | https://lumiere.obs.coe.int/vod | Council of Europe / EAO | 2026-05-19 | ativo | Disponibilidade por plataforma e país |
 
+## MTE
+
+| Dataset | URL viva | Órgão | Última verificação | Status | Notas |
+|---|---|---|---|---|---|
+| RAIS vínculos públicos — audiovisual por raça/cor (2010+) | ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/ | MTE/PDET | 2026-11-18 | ativo | Microdados sem CNPJ/CPF. Dataset `br-rais-audiovisual-raca`, extrator `pipelines/extract/rais_audiovisual_raca.py` (filtra CNAE 59.1x/59.20/60/61.4x + total da economia por UF×raça×sexo). |
+
 ## IBGE
 
 | Dataset | URL viva | Órgão | Última verificação | Status | Notas |
 |---|---|---|---|---|---|
 | Deflator IPCA (base 2024) | https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html | IBGE | 2026-05-19 | ativo | Série mensal |
 | IBGE Século XX — cinema (1937-1988) | https://seculoxx.ibge.gov.br/populacionais-sociais-politicas-e-culturais/busca-por-palavra-chave/cultura/629-cinema.html | IBGE | 2026-05-26 | ativo (parcial) | ~164 tabelas .xls totais; 6 já extraídas (1971, 1974, 1980, 1984, 1985) cobrindo cinemas, sessões, entradas vendidas, filmes exibidos por UF. Integrada a `bilheteria_historica_complementar`. Restantes pendentes. |
+| PNAD Contínua trimestral — ocupados no audiovisual por cor/raça (2012+) | https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/ | IBGE | 2026-11-18 | ativo | Microdados; CNAE Domiciliar 59000/60001/60002 + referência populacional. Dataset `ibge-pnadc-audiovisual-raca`, extrator `pipelines/extract/pnadc_audiovisual_raca.py`. |
 | IBGE MUNIC — salas de cinema por município (1999+) | https://www.ibge.gov.br/estatisticas/sociais/educacao/10586-pesquisa-de-informacoes-basicas-municipais.html | IBGE | 2026-05-26 | identificado | Cobertura municipal anual sobre presença de salas. **Pendente de extração.** |
 | Cinemateca Brasileira — Filmografia (1897+) | https://bases.cinemateca.org.br/ | Cinemateca Brasileira / MinC | 2026-05-26 | identificado | ~56 mil títulos, longa/média/curta. Cobre lacunas pré-1995. Acesso por consulta web; sem download em lote oficial — **pendente de viabilidade técnica**. |
 

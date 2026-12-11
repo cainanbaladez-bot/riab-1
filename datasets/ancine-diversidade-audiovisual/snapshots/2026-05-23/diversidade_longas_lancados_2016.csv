@@ -1,0 +1,12 @@
+ano,funcao,raca,filmes_homens,filmes_mulheres,filmes_genero_misto,filmes_total,fonte
+2016,direcao,pessoas_brancas,107,28,3,138,"ANCINE/SAM, Informe Diversidade 2016, Tabelas 6-8"
+2016,direcao,pessoas_negras,3,0,0,3,"ANCINE/SAM, Informe Diversidade 2016, Tabelas 6-8"
+2016,direcao,sem_informacao,1,0,0,1,"ANCINE/SAM, Informe Diversidade 2016, Tabelas 6-8"
+2016,roteiro,pessoas_brancas,85,23,24,132,"ANCINE/SAM, Informe Diversidade 2016, Tabelas 6-8"
+2016,roteiro,pessoas_negras,3,0,0,3,"ANCINE/SAM, Informe Diversidade 2016, Tabelas 6-8"
+2016,roteiro,equipe_raca_mista,5,0,0,5,"ANCINE/SAM, Informe Diversidade 2016, Tabelas 6-8"
+2016,roteiro,sem_informacao,2,0,0,2,"ANCINE/SAM, Informe Diversidade 2016, Tabelas 6-8"
+2016,producao_executiva,pessoas_brancas,37,52,37,126,"ANCINE/SAM, Informe Diversidade 2016, Tabelas 6-8"
+2016,producao_executiva,pessoas_negras,3,0,0,3,"ANCINE/SAM, Informe Diversidade 2016, Tabelas 6-8"
+2016,producao_executiva,equipe_raca_mista,0,2,4,6,"ANCINE/SAM, Informe Diversidade 2016, Tabelas 6-8"
+2016,producao_executiva,sem_informacao,4,2,0,6,"ANCINE/SAM, Informe Diversidade 2016, Tabelas 6-8"

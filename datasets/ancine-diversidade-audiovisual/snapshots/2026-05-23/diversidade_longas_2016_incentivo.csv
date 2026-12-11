@@ -1,0 +1,13 @@
+ano,funcao,incentivo,raca,percentual,fonte
+2016,direcao,obras_incentivadas,pessoas_brancas,100.0,"ANCINE/SAM, Informe Diversidade 2016, Graficos 21-22"
+2016,direcao,obras_incentivadas,pessoas_negras,0.0,"ANCINE/SAM, Informe Diversidade 2016, Graficos 21-22"
+2016,direcao,obras_incentivadas,sem_informacao,0.0,"ANCINE/SAM, Informe Diversidade 2016, Graficos 21-22"
+2016,direcao,obras_nao_incentivadas,pessoas_brancas,93.8,"ANCINE/SAM, Informe Diversidade 2016, Graficos 21-22"
+2016,direcao,obras_nao_incentivadas,pessoas_negras,4.69,"ANCINE/SAM, Informe Diversidade 2016, Graficos 21-22"
+2016,direcao,obras_nao_incentivadas,sem_informacao,1.6,"ANCINE/SAM, Informe Diversidade 2016, Graficos 21-22"
+2016,roteiro,obras_incentivadas,pessoas_brancas,98.1,"ANCINE/SAM, Informe Diversidade 2016, Graficos 21-22"
+2016,roteiro,obras_incentivadas,pessoas_negras,1.9,"ANCINE/SAM, Informe Diversidade 2016, Graficos 21-22"
+2016,roteiro,obras_incentivadas,sem_informacao,0.0,"ANCINE/SAM, Informe Diversidade 2016, Graficos 21-22"
+2016,roteiro,obras_nao_incentivadas,pessoas_brancas,93.2,"ANCINE/SAM, Informe Diversidade 2016, Graficos 21-22"
+2016,roteiro,obras_nao_incentivadas,pessoas_negras,4.1,"ANCINE/SAM, Informe Diversidade 2016, Graficos 21-22"
+2016,roteiro,obras_nao_incentivadas,sem_informacao,2.7,"ANCINE/SAM, Informe Diversidade 2016, Graficos 21-22"
